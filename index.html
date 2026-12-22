@@ -1,0 +1,229 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="Télécharger ESL Monitor Lite NFC pour piloter votre étiquette ESL.">
+  <title>ESL Monitor Lite NFC · Télécharger</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17242b;
+      --muted: #607078;
+      --line: #dfe7e9;
+      --paper: #f5f7f8;
+      --card: rgba(255, 255, 255, .82);
+      --accent: #0c8b82;
+      --accent-dark: #076b66;
+      --accent-soft: #dff4ef;
+      --warm: #f3b25e;
+      --shadow: 0 24px 70px rgba(23, 36, 43, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at 8% 4%, rgba(12,139,130,.13), transparent 31rem),
+                  radial-gradient(circle at 95% 20%, rgba(243,178,94,.16), transparent 28rem), var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 28px 0 18px; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: .95rem; font-weight: 760; letter-spacing: -.02em; text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: white; background: var(--accent); box-shadow: 0 8px 18px rgba(12,139,130,.22); }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .header-note { color: var(--muted); font-size: .82rem; }
+    main { padding: clamp(30px, 7vw, 88px) 0 54px; }
+    .hero { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: clamp(32px, 8vw, 100px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 20px; color: var(--accent-dark); font-size: .76rem; font-weight: 780; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); content: ""; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(3rem, 7vw, 5.65rem); font-weight: 760; letter-spacing: -.075em; line-height: .98; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 520px; margin: 23px 0 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); line-height: 1.7; }
+    .download-card { position: relative; overflow: hidden; margin-top: 30px; padding: 24px; border: 1px solid rgba(12,139,130,.15); border-radius: 24px; background: var(--card); box-shadow: 0 14px 44px rgba(23,36,43,.07); backdrop-filter: blur(12px); }
+    .download-card::after { position: absolute; top: -58px; right: -44px; width: 130px; height: 130px; border-radius: 50%; background: var(--accent-soft); content: ""; opacity: .6; }
+    .download-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 18px; }
+    .app-name { font-size: 1rem; font-weight: 750; letter-spacing: -.02em; }
+    .version { padding: 6px 10px; border: 1px solid #cfece5; border-radius: 999px; color: var(--accent-dark); background: #effaf7; font-size: .75rem; font-weight: 750; white-space: nowrap; }
+    .download { position: relative; z-index: 1; display: flex; min-height: 66px; align-items: center; justify-content: center; gap: 12px; padding: 15px 22px; border: 0; border-radius: 16px; color: white; background: var(--accent); box-shadow: 0 10px 22px rgba(12,139,130,.25); font: inherit; font-size: 1.05rem; font-weight: 760; text-align: center; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .download:hover { transform: translateY(-2px); background: var(--accent-dark); box-shadow: 0 14px 28px rgba(12,139,130,.28); }
+    .download:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f0a64b; outline-offset: 4px; }
+    .download svg { flex: 0 0 auto; width: 21px; height: 21px; }
+    .file-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 13px 0 0; color: var(--muted); font-size: .76rem; }
+    .file-info span { display: inline-flex; align-items: center; gap: 6px; }
+    .file-info span::before { width: 4px; height: 4px; border-radius: 50%; background: #9aa9ad; content: ""; }
+    .visual { position: relative; display: grid; min-height: 450px; place-items: center; }
+    .glow { position: absolute; width: min(390px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(12,139,130,.17), rgba(12,139,130,.04) 60%, transparent 72%); }
+    .phone { position: relative; width: 245px; height: 430px; padding: 10px; transform: rotate(5deg); border: 1px solid #cfd8db; border-radius: 37px; background: #1c282d; box-shadow: 0 35px 75px rgba(20,39,44,.24), inset 0 0 0 1px rgba(255,255,255,.12); }
+    .phone::before { position: absolute; z-index: 2; top: 17px; left: 50%; width: 62px; height: 6px; transform: translateX(-50%); border-radius: 8px; background: #26363a; content: ""; }
+    .screen { height: 100%; overflow: hidden; padding: 33px 14px 16px; border-radius: 28px; background: #f8fbfa; }
+    .screen-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: .65rem; font-weight: 760; }
+    .screen-brand { display: flex; align-items: center; gap: 6px; }
+    .screen-icon { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 7px; color: white; background: var(--accent); font-size: .55rem; }
+    .connected { display: flex; align-items: center; gap: 4px; color: var(--accent-dark); font-size: .48rem; }
+    .connected::before { width: 5px; height: 5px; border-radius: 50%; background: #29b982; content: ""; }
+    .screen-title { margin: 0 0 4px; font-size: 1.16rem; font-weight: 750; letter-spacing: -.05em; }
+    .screen-sub { margin: 0 0 15px; color: #7b8b8d; font-size: .55rem; }
+    .temp-card { padding: 13px; border: 1px solid #e4ece9; border-radius: 14px; background: white; }
+    .temp-label { color: #7b8b8d; font-size: .53rem; }
+    .temp-value { margin-top: 4px; color: #1c3737; font-size: 2.2rem; font-weight: 720; letter-spacing: -.07em; }
+    .temp-value small { color: var(--accent); font-size: 1rem; }
+    .chart { width: 100%; height: 60px; margin-top: 6px; }
+    .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .metric { padding: 10px; border: 1px solid #e4ece9; border-radius: 12px; background: white; }
+    .metric-label { color: #839194; font-size: .48rem; }
+    .metric-value { margin-top: 5px; font-size: .76rem; font-weight: 700; }
+    .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 17px; padding: 9px 3px 4px; border-top: 1px solid #e8eeee; color: #879395; text-align: center; }
+    .nav-item { font-size: .42rem; }
+    .nav-item b { display: block; margin-bottom: 4px; color: #667779; font-size: .75rem; font-weight: 500; }
+    .nav-item.active, .nav-item.active b { color: var(--accent); }
+    .tag { position: absolute; right: -8px; bottom: 66px; display: flex; align-items: center; gap: 9px; padding: 12px 15px; transform: rotate(-4deg); border: 1px solid rgba(255,255,255,.75); border-radius: 14px; background: rgba(255,255,255,.88); box-shadow: 0 14px 32px rgba(23,36,43,.12); backdrop-filter: blur(10px); }
+    .tag-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--accent-dark); background: var(--accent-soft); }
+    .tag-icon svg { width: 18px; height: 18px; }
+    .tag strong { display: block; font-size: .73rem; }
+    .tag small { display: block; margin-top: 2px; color: var(--muted); font-size: .63rem; }
+    .section { margin-top: clamp(45px, 8vw, 90px); }
+    .section-heading { margin: 0 0 18px; font-size: 1.22rem; font-weight: 750; letter-spacing: -.04em; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .feature { min-height: 144px; padding: 19px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.62); }
+    .feature-icon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 13px; border-radius: 11px; color: var(--accent-dark); background: var(--accent-soft); font-size: 1rem; }
+    .feature h3 { margin: 0; font-size: .88rem; letter-spacing: -.02em; }
+    .feature p { margin: 6px 0 0; color: var(--muted); font-size: .77rem; line-height: 1.5; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: steps; }
+    .step { position: relative; padding: 17px 16px 17px 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.55; counter-increment: steps; }
+    .step::before { position: absolute; top: 14px; left: 1px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 11px; color: var(--accent-dark); background: var(--accent-soft); content: counter(steps, decimal-leading-zero); font-size: .68rem; font-weight: 800; }
+    .step strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .87rem; }
+    .compat { display: flex; align-items: flex-start; gap: 13px; padding: 17px 19px; border: 1px solid #e7e4d9; border-radius: 16px; background: rgba(255,250,239,.76); }
+    .compat-mark { color: #a66b1d; font-size: 1.05rem; }
+    .compat p { margin: 0; color: #716652; font-size: .79rem; line-height: 1.55; }
+    .compat strong { color: #423a2d; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { padding: 15px 2px; cursor: pointer; font-size: .86rem; font-weight: 680; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { float: right; color: var(--accent); content: "+"; font-size: 1.15rem; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 760px; margin: -3px 0 16px; color: var(--muted); font-size: .82rem; line-height: 1.65; }
+    .guide-link { color: var(--accent-dark); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 28px 0 34px; border-top: 1px solid var(--line); color: #79878b; font-size: .72rem; }
+    footer a { color: var(--accent-dark); text-decoration: none; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 8px; }
+      .visual { min-height: 405px; margin-top: 4px; }
+      .phone { transform: rotate(3deg) scale(.91); }
+      .tag { right: max(0px, calc(50% - 190px)); bottom: 46px; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .steps { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (max-width: 440px) {
+      .shell { width: min(100% - 28px, 1080px); }
+      header { padding-top: 18px; }
+      .header-note { max-width: 112px; text-align: right; font-size: .7rem; }
+      h1 { font-size: clamp(2.75rem, 13vw, 3.7rem); }
+      .download-card { padding: 17px; }
+      .download { min-height: 60px; font-size: .96rem; }
+      .visual { min-height: 360px; }
+      .phone { transform: rotate(3deg) scale(.82); }
+      .tag { right: 0; bottom: 27px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" aria-label="ESL Monitor Lite NFC, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14v15H5z" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 11h5M8 15l2.2 2L16 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>ESL Monitor <span style="color:var(--accent)">Lite</span></span>
+      </a>
+      <div class="header-note">L’essentiel de vos étiquettes, dans la poche.</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <div class="eyebrow">Édition NFC · Android</div>
+          <h1 id="title">Votre étiquette.<br><span>À portée de main.</span></h1>
+          <p class="intro">Connectez-vous à votre ESL, consultez ses informations et créez vos affichages. Une application légère, native et prête à vous accompagner.</p>
+
+          <div class="download-card">
+            <div class="download-top">
+              <div class="app-name">ESL Monitor Lite NFC</div>
+              <span class="version">Version 4.2.0</span>
+            </div>
+            <a class="download" href="ESL_Monitor_Lite_NFC_4.2.0_native_android5_universal.apk" download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Télécharger l’application
+            </a>
+            <div class="file-info" aria-label="Informations du fichier">
+              <span>APK universelle</span><span>Android 5.0 et +</span><span>Installation directe</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Aperçu de l’application mobile">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-head"><div class="screen-brand"><span class="screen-icon">ESL</span> Monitor Lite</div><span class="connected">CONNECTÉE</span></div>
+              <h2 class="screen-title">Vue d’ensemble</h2>
+              <p class="screen-sub">Stellar · À l’instant</p>
+              <div class="temp-card">
+                <div class="temp-label">TEMPÉRATURE</div>
+                <div class="temp-value">21,8<small> °C</small></div>
+                <svg class="chart" viewBox="0 0 180 60" preserveAspectRatio="none"><path d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7" fill="none" stroke="#0c8b82" stroke-width="2.5" stroke-linecap="round"/><path d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7 V60 H0Z" fill="url(#fade)"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c8b82" stop-opacity=".18"/><stop offset="1" stop-color="#0c8b82" stop-opacity="0"/></linearGradient></defs></svg>
+              </div>
+              <div class="metric-row"><div class="metric"><div class="metric-label">PILE</div><div class="metric-value">82 %</div></div><div class="metric"><div class="metric-label">ÉTIQUETTE</div><div class="metric-value">En ligne</div></div></div>
+              <div class="nav"><div class="nav-item active"><b>⌂</b>Accueil</div><div class="nav-item"><b>✎</b>Éditeur</div><div class="nav-item"><b>▧</b>Images</div><div class="nav-item"><b>⌁</b>Scanner NFC</div></div>
+            </div>
+          </div>
+          <div class="tag"><span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 8a5.7 5.7 0 0 1 8 0M5.5 5.5a9.2 9.2 0 0 1 13 0M10.5 10.5a2.1 2.1 0 0 1 3 0M12 14v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><strong>Prête pour le NFC</strong><small>Un geste pour scanner</small></span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="features-title">
+        <h2 class="section-heading" id="features-title">Tout ce qu’il faut. Rien de superflu.</h2>
+        <div class="features">
+          <article class="feature"><span class="feature-icon" aria-hidden="true">⌁</span><h3>Connexion BLE</h3><p>Retrouvez votre étiquette et consultez ses informations en un instant.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">✎</span><h3>Création sur mesure</h3><p>Dessinez, ajoutez du texte et préparez vos images directement sur le téléphone.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">◉</span><h3>Scanner NFC intégré</h3><p>Lisez les informations NFC de l’étiquette et retrouvez son identifiant.</p></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="steps-title">
+        <h2 class="section-heading" id="steps-title">L’installation, en trois gestes.</h2>
+        <div class="steps">
+          <div class="step"><strong>Téléchargez l’APK</strong>Appuyez sur le grand bouton au-dessus.</div>
+          <div class="step"><strong>Autorisez l’installation</strong>Si Android le demande, autorisez votre navigateur à installer des applications.</div>
+          <div class="step"><strong>Ouvrez ESL Monitor</strong>Activez Bluetooth pour vous connecter, ou NFC pour scanner une étiquette.</div>
+        </div>
+      </section>
+
+      <section class="section compat" aria-label="Compatibilité">
+        <span class="compat-mark" aria-hidden="true">ⓘ</span>
+        <p><strong>Compatibilité :</strong> Android 5.0 ou plus récent. Le NFC nécessite un téléphone équipé du NFC ; la connexion à une étiquette utilise Bluetooth Low Energy. L’application est native et ne contient pas Qt.</p>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <h2 class="section-heading" id="faq-title">Quelques réponses utiles</h2>
+        <details><summary>Le lien vient d’une étiquette NFC : que faire ?</summary><p>Cette page s’ouvre dans le navigateur après le scan. Touchez <strong>Télécharger l’application</strong>, puis ouvrez le fichier téléchargé pour lancer l’installation.</p></details>
+        <details><summary>Android affiche un avertissement de sécurité ?</summary><p>Comme l’application est distribuée directement en APK, Android peut demander l’autorisation d’installer depuis ce navigateur. Vérifiez que le fichier porte bien le nom ESL Monitor Lite NFC 4.2.0 avant de continuer.</p></details>
+        <details><summary>Le NFC est-il nécessaire pour piloter une étiquette ?</summary><p>Non. Le NFC sert au scanner intégré. La connexion et le pilotage d’une étiquette compatible se font en Bluetooth Low Energy.</p></details>
+        <details><summary>Où trouver le guide complet ?</summary><p>Consultez le <a class="guide-link" href="../../SOURCES/ESLMonitorNative/LISEZMOI.md">guide ESL Monitor Lite NFC</a> pour le scanner, les permissions et les fonctions disponibles.</p></details>
+      </section>
+    </main>
+
+    <footer><span>ESL Monitor Lite NFC · Version 4.2.0</span><a href="../../SOURCES/ESLMonitorNative/LISEZMOI.md">Documentation</a></footer>
+  </div>
+</body>
+</html>
+
