@@ -984,7 +984,7 @@ Variante minimale pour les 4 familles : **uniquement BLE (GATT de contrôle + OT
 
 - **Source** : `SOURCES/ESLMonitorNative/` (`MainActivity.java`, `BleLink.java`, `Transfer.java`, `Protocol.java`, `NfcScannerActivity.java`). Cette application Android native partage les protocoles ESL Monitor documentés dans la section 7, sans Qt ni JNI. L’archive distribuée avec la 4.5.0 contient les sources Java et tests Android.
 - **Version 4.5.0** (`versionCode = 40500`) : première publication native des scènes Graphique/Thermomètre et de leurs réglages `EC 01`. Elle conserve `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature historique. La version source actuelle est 4.5.1 (voir ci-dessous).
-- **Version source actuelle** : 4.5.1 (`versionCode = 40501`), amélioration de l’interface et de la reprise BLE après la 4.5.0 (`versionCode = 40500`). L’édition NFC conserve `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature des versions précédentes. Le panneau Graphique/Thermomètre détaille chaque paramètre et utilise une icône de courbe dans le thème de navigation. Les curseurs RVB/luminosité ont une piste et un pouce assortis à chaque canal, avec valeurs numériques et aperçu. Après un refus `Bloc d’écran refusé`, le transfert s’arrête sans rejouer les données puis la Lite reconnecte automatiquement l’étiquette connue (quatre essais au plus sur 20 s). La pile du tableau de bord est relue à la demande après les commandes BLE en attente, avec tentatives bornées; une valeur valide affiche son heure de lecture et une donnée absente n’est pas présentée comme actuelle. Compilation release/debug/instrumentation réussie; AVD non démarré, tests instrumentés non exécutés. Guide racine : `LISEZ.md`.
+- **Version source actuelle** : 4.5.2 (`versionCode = 40502`), ajoutant la synchronisation de l’heure (`DD` UTC + fuseau + jusqu’à 8 changements d’heure, identique à ESL Monitor Desktop) à la connexion et sur bouton (**Étiquette**, **Affichage**, **Graphique / Thermomètre**), ainsi que des choix de rafraîchissement graphique au-dessus de 10 min (`15 min`, `30 min`, `1 h`, `2 h`, `6 h`, `12 h`, `24 h`, avec signalement explicite si le firmware connecté limite le graphique à 10 min). L’édition NFC conserve `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature des versions précédentes. Les évolutions 4.5.1 (icône de courbe, curseurs RVB/luminosité, reconnexion automatique après `Bloc d’écran refusé`, lecture de pile horodatée) sont conservées. Compilation release/debug/instrumentation réussie ; AVD non démarré, tests instrumentés non exécutés. Guide racine : `LISEZ.md`.
 - **Compatibilité Android** : `minSdkVersion = 21` (Android 5.0), `targetSdkVersion = 34`. La base API 21 couvre Android 5, 6 et 7, Android 8 (API 26) et les versions ultérieures. Les permissions BLE sont adaptées par version : localisation fine jusqu’à Android 11, `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` à partir d’Android 12. BLE et NFC restent optionnels selon le matériel du téléphone.
 - **Compilateur** : `SOURCES/ESLMonitorNative/COMPILER.cmd` emprunte le wrapper Gradle du build Qt Android 8, avec JDK 17 et SDK Android sous `E:/Qt`. Le nom historique du wrapper ne définit pas le minimum Android de l’APK.
 - **Guide et validation** : `SOURCES/ESLMonitorNative/LISEZMOI.md`. Les scripts d’instrumentation livrés ciblent l’émulateur API 26 dédié `esl_native_api26` (port 5580) ; cette couverture n’est pas une validation sur API 21 ni sur un téléphone réel.
@@ -1112,6 +1112,20 @@ restent à valider.
   `2b2ce8466d3fcbd47149eb2437a06b9ed553231154b5d48e120a51c24793e985`. Tests hôtes passés ; aucun
   essai matériel ni transfert OTA réel déclaré. `UNIV v5.bin` reste l'ancienne livraison de 130 892
    octets.
+- `COMPILÉ/UTILE/UNIVERSEL/UNIV v5.2.bin` repart de V5.1 en ne modifiant **que** le pilote d'affichage
+  213F-N (`SOURCES/PortageV9/src/infrastructure/epd/epd_213fn.c`, activé via `--fix-213fn-offset` /
+  `-DESL_213FN_BWR296_OFFSET_FIX` dans `SOURCES/PortageV9/multi/build.py`) afin de corriger le décalage
+  vers la gauche et vers le haut observé sur 213F-N. Il reprend la géométrie SSD16xx éprouvée des
+  firmwares 213F-N dédiés (`213FN_graph_V7`, `213FN_temperature_v1`, `213FN_renommable_v4`) :
+  `driver_output = {0x28, 0x01, 0x01}` (296 gates), `ram_y = {0x27, 0x01, 0x00, 0x00}` et
+  `cursor_y = {0x27, 0x01}` (départ à la gate 295 pour aligner les 250 colonnes visibles sans décalage
+  à gauche), `has_analog_digital_block = 1`, `has_display_update_ctl = 1` (`0x21 0x00 0x80` pour le
+  mode source S8..S167 sans décalage vers le haut), trame `0x24` complétée à 4 736 octets (`0xFF`) et
+  `0x26` effacée à 4 736 octets (`0x00`). Taille **130 084 octets** (marge OTA **732 octets**),
+  rétention **32 412 / 32 768 octets**, CRC-32 `7b63a5b2`, SHA-256
+  `e29515796594dcea9c9db6085a2a1dbb7f051c73e0f18979242cc3d6214d17f7`. Tous les autres pilotes écran,
+  BLE, NFC, LED et Cockpit sont strictement inchangés ; tests hôtes et contrôle SPI passés, validation
+  sur dalle 213F-N physique à confirmer.
 - **Correction LED « Éteindre »** : la commande `E4 02` avec le mode `LED_OFF` force maintenant
   l'arrêt du timer et remet aussi RVB, luminosité et durée à zéro dans le programme LED retenu.
   Cela évite qu'une valeur PWM/RVB précédemment retenue maintienne une sortie active sur certaines
