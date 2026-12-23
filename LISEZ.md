@@ -1,13 +1,15 @@
 # ESL Monitor Lite NFC — guide
 
-Ce guide racine concerne la version **4.5.2** (Android 5.0 minimum), paquet
+Ce guide racine concerne la version **4.6.0** (Android 5.0 minimum), paquet
 `fr.esl.monitor.lite.nfc.v4`.
 
 Pour les instructions détaillées d’installation, de connexion BLE, d’écriture
 NFC par BLE et de compatibilité, consulter
 [`SOURCES/ESLMonitorNative/LISEZMOI.md`](SOURCES/ESLMonitorNative/LISEZMOI.md).
 L’archive des sources natives et des tests correspondant à l’APK est
-[`COMPILÉ/APK/ESL_Monitor_Lite_NFC_4.5.2_source.zip`](COMPILÉ/APK/ESL_Monitor_Lite_NFC_4.5.2_source.zip).
+[`COMPILÉ/APK/ESL_Monitor_Lite_NFC_4.6.0_source.zip`](COMPILÉ/APK/ESL_Monitor_Lite_NFC_4.6.0_source.zip).
+
+Le panneau **Détection / Ping** (icône radar dans la barre latérale) aide à retrouver physiquement une étiquette par signal BLE RSSI : radar moderne animé avec valeur en **dBm**, estimation de distance calibrée sur `−15 dBm` au contact, **pic signal**, et bip sonore évolutif dont la fréquence (`440` à `1760 Hz`) et la cadence (`45` à `320 BPM`) augmentent à mesure qu’on s’approche. Il fonctionne en mode connecté (~5 mesures/s) ou hors connexion en écoutant les annonces BLE.
 
 L’application met automatiquement l’étiquette à l’heure du téléphone (commande `DD` avec UTC, fuseau horaire et prochains changements d’heure, comme ESL Monitor Desktop) dès la connexion, et propose un bouton **Synchroniser l’heure** dans **Étiquette**, **Affichage** et **Graphique / Thermomètre** pour mettre à l’heure le tableau de bord, l’horloge et l’axe du graphique.
 

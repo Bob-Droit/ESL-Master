@@ -984,7 +984,7 @@ Variante minimale pour les 4 familles : **uniquement BLE (GATT de contrôle + OT
 
 - **Source** : `SOURCES/ESLMonitorNative/` (`MainActivity.java`, `BleLink.java`, `Transfer.java`, `Protocol.java`, `NfcScannerActivity.java`). Cette application Android native partage les protocoles ESL Monitor documentés dans la section 7, sans Qt ni JNI. L’archive distribuée avec la 4.5.0 contient les sources Java et tests Android.
 - **Version 4.5.0** (`versionCode = 40500`) : première publication native des scènes Graphique/Thermomètre et de leurs réglages `EC 01`. Elle conserve `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature historique. La version source actuelle est 4.5.1 (voir ci-dessous).
-- **Version source actuelle** : 4.5.2 (`versionCode = 40502`), ajoutant la synchronisation de l’heure (`DD` UTC + fuseau + jusqu’à 8 changements d’heure, identique à ESL Monitor Desktop) à la connexion et sur bouton (**Étiquette**, **Affichage**, **Graphique / Thermomètre**), ainsi que des choix de rafraîchissement graphique au-dessus de 10 min (`15 min`, `30 min`, `1 h`, `2 h`, `6 h`, `12 h`, `24 h`, avec signalement explicite si le firmware connecté limite le graphique à 10 min). L’édition NFC conserve `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature des versions précédentes. Les évolutions 4.5.1 (icône de courbe, curseurs RVB/luminosité, reconnexion automatique après `Bloc d’écran refusé`, lecture de pile horodatée) sont conservées. Compilation release/debug/instrumentation réussie ; AVD non démarré, tests instrumentés non exécutés. Guide racine : `LISEZ.md`.
+- **Version source actuelle** : 4.6.0 (`versionCode = 40600`), ajoutant un panneau **Détection / Ping** (`ProximityFinder.java`) avec sa propre icône radar dans la barre latérale : suivi RSSI rapide (lecture `readRemoteRssi()` ~5/s en mode connecté ou scan BLE faible latence hors connexion), jauge radar animée avec onde de ping, affichage en direct en dBm et estimation de distance calibrée pour le contact autour de `−15 dBm` (`< 10 cm` au contact, `~1,0 m` à `−59 dBm`), ainsi qu’un bip sonore synthétisé dont la fréquence (`440 Hz` → `1760 Hz`) et la cadence (`45 BPM` → `320 BPM`) augmentent à l’approche, avec pic signal, bouton muet et sélecteur d’étiquette. Conserve toutes les évolutions 4.5.2 (synchronisation heure `DD` UTC + fuseau + DST, rafraîchissement graphique étendu jusqu’à 24 h), `applicationId = fr.esl.monitor.lite.nfc.v4` et la signature des versions précédentes. Guide racine : `LISEZ.md`.
 - **Compatibilité Android** : `minSdkVersion = 21` (Android 5.0), `targetSdkVersion = 34`. La base API 21 couvre Android 5, 6 et 7, Android 8 (API 26) et les versions ultérieures. Les permissions BLE sont adaptées par version : localisation fine jusqu’à Android 11, `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` à partir d’Android 12. BLE et NFC restent optionnels selon le matériel du téléphone.
 - **Compilateur** : `SOURCES/ESLMonitorNative/COMPILER.cmd` emprunte le wrapper Gradle du build Qt Android 8, avec JDK 17 et SDK Android sous `E:/Qt`. Le nom historique du wrapper ne définit pas le minimum Android de l’APK.
 - **Guide et validation** : `SOURCES/ESLMonitorNative/LISEZMOI.md`. Les scripts d’instrumentation livrés ciblent l’émulateur API 26 dédié `esl_native_api26` (port 5580) ; cette couverture n’est pas une validation sur API 21 ni sur un téléphone réel.
@@ -1094,7 +1094,11 @@ restent à valider.
   aux écritures flash et aux rafraîchissements ; les transferts de trame en RAM ne sont pas bloqués
   par la garde flash.
 - ESL Monitor reconnaît explicitement `UNIV-all-v5-cockpit` comme firmware Cockpit pour afficher F1
-  et contrôler l'autorisation OTA avant un transfert. Les commandes BLE refusent les opérations
+  et contrôler l'autorisation OTA avant un transfert. Lorsque l'étiquette confirme l'état veille (`F1`),
+  un bandeau rouge global (`sleepWarningBar`, visible sur tous les panneaux de l'étiquette :
+  `ATTENTION : ÉTIQUETTE EN VEILLE · BLE ACTIF POUR LE RÉVEIL`) s'affiche avec un bouton
+  **Cliquer ici pour désactiver** (`sleepWakeButton`) qui réveille directement l'étiquette via `F1 01`.
+  Les commandes BLE refusent les opérations
   non-OTA pendant une session OTA; le démarrage OTA annule les écritures NFC en attente, désarme
   Type 4 et abandonne un upload d'images incomplet. Les commandes OTA rejettent les lectures flash
   hors limites et V5 n'installe que les images double banque `2BNK` (pas de copie destructive vers
@@ -1112,20 +1116,25 @@ restent à valider.
   `2b2ce8466d3fcbd47149eb2437a06b9ed553231154b5d48e120a51c24793e985`. Tests hôtes passés ; aucun
   essai matériel ni transfert OTA réel déclaré. `UNIV v5.bin` reste l'ancienne livraison de 130 892
    octets.
-- `COMPILÉ/UTILE/UNIVERSEL/UNIV v5.2.bin` repart de V5.1 en ne modifiant **que** le pilote d'affichage
-  213F-N (`SOURCES/PortageV9/src/infrastructure/epd/epd_213fn.c`, activé via `--fix-213fn-offset` /
-  `-DESL_213FN_BWR296_OFFSET_FIX` dans `SOURCES/PortageV9/multi/build.py`) afin de corriger le décalage
-  vers la gauche et vers le haut observé sur 213F-N. Il reprend la géométrie SSD16xx éprouvée des
-  firmwares 213F-N dédiés (`213FN_graph_V7`, `213FN_temperature_v1`, `213FN_renommable_v4`) :
+- `COMPILÉ/UTILE/UNIVERSEL/UNIV v5.2.bin` repart de V5.1 en ne modifiant **que** l'affichage
+  213F-N (`SOURCES/PortageV9/src/infrastructure/epd/epd_213fn.c` et `SOURCES/PortageV9/multi/hw/panel.c`,
+  activé via `--fix-213fn-offset` / `-DESL_213FN_BWR296_OFFSET_FIX` dans `SOURCES/PortageV9/multi/build.py`)
+  afin de corriger le décalage vers la gauche et vers le haut observé sur 213F-N et d'activer le
+  rafraîchissement partiel/instantané. Il reprend la géométrie et la LUT partielle SSD16xx éprouvées
+  des firmwares 213F-N dédiés (`213FN_graph_V7`, `213FN_temperature_v1`, `213FN_renommable_v4`) :
   `driver_output = {0x28, 0x01, 0x01}` (296 gates), `ram_y = {0x27, 0x01, 0x00, 0x00}` et
   `cursor_y = {0x27, 0x01}` (départ à la gate 295 pour aligner les 250 colonnes visibles sans décalage
   à gauche), `has_analog_digital_block = 1`, `has_display_update_ctl = 1` (`0x21 0x00 0x80` pour le
-  mode source S8..S167 sans décalage vers le haut), trame `0x24` complétée à 4 736 octets (`0xFF`) et
-  `0x26` effacée à 4 736 octets (`0x00`). Taille **130 084 octets** (marge OTA **732 octets**),
-  rétention **32 412 / 32 768 octets**, CRC-32 `7b63a5b2`, SHA-256
-  `e29515796594dcea9c9db6085a2a1dbb7f051c73e0f18979242cc3d6214d17f7`. Tous les autres pilotes écran,
-  BLE, NFC, LED et Cockpit sont strictement inchangés ; tests hôtes et contrôle SPI passés, validation
-  sur dalle 213F-N physique à confirmer.
+  mode source S8..S167 sans décalage vers le haut), trame `0x24` complétée à 4 736 octets (`0xFF`),
+  `0x26` effacée à 4 736 octets (`0x00`), `has_partial = 1` (rend la case « Rafraîchissement rapide »
+  `E6` cochable dans ESL Monitor Desktop et active par défaut le rafraîchissement instantané partiel
+  entre nettoyages) et chargement de la LUT partielle 153 octets (`0x32`) quand `!full` (fonctions
+  `epd_213fn_*` placées en flash hors `_attribute_ram_code_` pour libérer la RAM de rétention). Taille
+  **130 416 octets** (marge OTA **400 octets**), rétention **32 252 / 32 768 octets** (516 octets de
+  marge), CRC-32 `f7df9843`, somme de banque `0x0e38`, SHA-256
+  `f8abedade776f55bd97837a00529004d5dba670e76d006eafe7075b14cb6e7b1`. Tous les autres pilotes écran,
+  BLE, NFC, LED et Cockpit sont strictement inchangés ; tests hôtes et contrôle SPI (complet + partiel)
+  passés, validation sur dalle 213F-N physique à confirmer.
 - **Correction LED « Éteindre »** : la commande `E4 02` avec le mode `LED_OFF` force maintenant
   l'arrêt du timer et remet aussi RVB, luminosité et durée à zéro dans le programme LED retenu.
   Cela évite qu'une valeur PWM/RVB précédemment retenue maintienne une sortie active sur certaines
