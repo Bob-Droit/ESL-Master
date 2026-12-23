@@ -30,17 +30,32 @@
                   radial-gradient(circle at 95% 20%, rgba(243,178,94,.16), transparent 28rem), var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: filter .25s ease, transform .35s ease;
+    }
+    body.epaper-mode {
+      filter: grayscale(1) contrast(1.45);
+      background: #ecece6;
+    }
+    body.epaper-flash {
+      filter: grayscale(1) invert(1) contrast(1.8);
+    }
+    body.lefthanded-mode {
+      transform: scaleX(-1);
+    }
+    body.lefthanded-mode .toast,
+    body.lefthanded-mode .egg-modal {
+      transform: scaleX(-1);
     }
     a { color: inherit; }
     .shell { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 28px 0 18px; }
-    .brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: .95rem; font-weight: 760; letter-spacing: -.02em; text-decoration: none; }
-    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: white; background: var(--accent); box-shadow: 0 8px 18px rgba(12,139,130,.22); }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: .95rem; font-weight: 760; letter-spacing: -.02em; text-decoration: none; user-select: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: white; background: var(--accent); box-shadow: 0 8px 18px rgba(12,139,130,.22); transition: transform .2s ease; }
     .brand-mark svg { width: 21px; height: 21px; }
     .header-note { color: var(--muted); font-size: .82rem; }
     main { padding: clamp(30px, 7vw, 88px) 0 54px; }
     .hero { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: clamp(32px, 8vw, 100px); }
-    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 20px; color: var(--accent-dark); font-size: .76rem; font-weight: 780; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 20px; color: var(--accent-dark); font-size: .76rem; font-weight: 780; letter-spacing: .11em; text-transform: uppercase; cursor: pointer; user-select: none; }
     .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); content: ""; }
     h1 { max-width: 650px; margin: 0; font-size: clamp(3rem, 7vw, 5.65rem); font-weight: 760; letter-spacing: -.075em; line-height: .98; }
     h1 span { color: var(--accent); }
@@ -49,17 +64,18 @@
     .download-card::after { position: absolute; top: -58px; right: -44px; width: 130px; height: 130px; border-radius: 50%; background: var(--accent-soft); content: ""; opacity: .6; }
     .download-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 18px; }
     .app-name { font-size: 1rem; font-weight: 750; letter-spacing: -.02em; }
-    .version { padding: 6px 10px; border: 1px solid #cfece5; border-radius: 999px; color: var(--accent-dark); background: #effaf7; font-size: .75rem; font-weight: 750; white-space: nowrap; }
+    .version { padding: 6px 10px; border: 1px solid #cfece5; border-radius: 999px; color: var(--accent-dark); background: #effaf7; font-size: .75rem; font-weight: 750; white-space: nowrap; cursor: pointer; user-select: none; }
     .download { position: relative; z-index: 1; display: flex; min-height: 66px; align-items: center; justify-content: center; gap: 12px; padding: 15px 22px; border: 0; border-radius: 16px; color: white; background: var(--accent); box-shadow: 0 10px 22px rgba(12,139,130,.25); font: inherit; font-size: 1.05rem; font-weight: 760; text-align: center; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
     .download:hover { transform: translateY(-2px); background: var(--accent-dark); box-shadow: 0 14px 28px rgba(12,139,130,.28); }
-    .download:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f0a64b; outline-offset: 4px; }
+    .download:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #f0a64b; outline-offset: 4px; }
     .download svg { flex: 0 0 auto; width: 21px; height: 21px; }
     .file-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 13px 0 0; color: var(--muted); font-size: .76rem; }
     .file-info span { display: inline-flex; align-items: center; gap: 6px; }
     .file-info span::before { width: 4px; height: 4px; border-radius: 50%; background: #9aa9ad; content: ""; }
     .visual { position: relative; display: grid; min-height: 450px; place-items: center; }
     .glow { position: absolute; width: min(390px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(12,139,130,.17), rgba(12,139,130,.04) 60%, transparent 72%); }
-    .phone { position: relative; width: 245px; height: 430px; padding: 10px; transform: rotate(5deg); border: 1px solid #cfd8db; border-radius: 37px; background: #1c282d; box-shadow: 0 35px 75px rgba(20,39,44,.24), inset 0 0 0 1px rgba(255,255,255,.12); }
+    .phone { position: relative; width: 245px; height: 430px; padding: 10px; transform: rotate(5deg); border: 1px solid #cfd8db; border-radius: 37px; background: #1c282d; box-shadow: 0 35px 75px rgba(20,39,44,.24), inset 0 0 0 1px rgba(255,255,255,.12); transition: transform .35s ease; }
+    .phone.barrel-roll { transform: rotate(365deg) scale(1.03); }
     .phone::before { position: absolute; z-index: 2; top: 17px; left: 50%; width: 62px; height: 6px; transform: translateX(-50%); border-radius: 8px; background: #26363a; content: ""; }
     .screen { height: 100%; overflow: hidden; padding: 33px 14px 16px; border-radius: 28px; background: #f8fbfa; }
     .screen-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: .65rem; font-weight: 760; }
@@ -69,7 +85,8 @@
     .connected::before { width: 5px; height: 5px; border-radius: 50%; background: #29b982; content: ""; }
     .screen-title { margin: 0 0 4px; font-size: 1.16rem; font-weight: 750; letter-spacing: -.05em; }
     .screen-sub { margin: 0 0 15px; color: #7b8b8d; font-size: .55rem; }
-    .temp-card { padding: 13px; border: 1px solid #e4ece9; border-radius: 14px; background: white; }
+    .temp-card { padding: 13px; border: 1px solid #e4ece9; border-radius: 14px; background: white; cursor: pointer; user-select: none; transition: transform .15s ease; }
+    .temp-card:active { transform: scale(.98); }
     .temp-label { color: #7b8b8d; font-size: .53rem; }
     .temp-value { margin-top: 4px; color: #1c3737; font-size: 2.2rem; font-weight: 720; letter-spacing: -.07em; }
     .temp-value small { color: var(--accent); font-size: 1rem; }
@@ -82,13 +99,15 @@
     .nav-item { font-size: .42rem; }
     .nav-item b { display: block; margin-bottom: 4px; color: #667779; font-size: .75rem; font-weight: 500; }
     .nav-item.active, .nav-item.active b { color: var(--accent); }
-    .tag { position: absolute; right: -8px; bottom: 66px; display: flex; align-items: center; gap: 9px; padding: 12px 15px; transform: rotate(-4deg); border: 1px solid rgba(255,255,255,.75); border-radius: 14px; background: rgba(255,255,255,.88); box-shadow: 0 14px 32px rgba(23,36,43,.12); backdrop-filter: blur(10px); }
+    .tag { position: absolute; right: -8px; bottom: 66px; display: flex; align-items: center; gap: 9px; padding: 12px 15px; transform: rotate(-4deg); border: 1px solid rgba(255,255,255,.75); border-radius: 14px; background: rgba(255,255,255,.88); box-shadow: 0 14px 32px rgba(23,36,43,.12); backdrop-filter: blur(10px); cursor: pointer; user-select: none; transition: transform .2s ease; }
+    .tag:hover { transform: rotate(-2deg) scale(1.03); }
     .tag-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--accent-dark); background: var(--accent-soft); }
     .tag-icon svg { width: 18px; height: 18px; }
     .tag strong { display: block; font-size: .73rem; }
     .tag small { display: block; margin-top: 2px; color: var(--muted); font-size: .63rem; }
     .section { margin-top: clamp(45px, 8vw, 90px); }
     .section-heading { margin: 0 0 18px; font-size: 1.22rem; font-weight: 750; letter-spacing: -.04em; }
+    .section-sub { margin: -10px 0 20px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
     .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
     .feature { min-height: 144px; padding: 19px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.62); }
     .feature-icon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 13px; border-radius: 11px; color: var(--accent-dark); background: var(--accent-soft); font-size: 1rem; }
@@ -98,6 +117,21 @@
     .step { position: relative; padding: 17px 16px 17px 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.55; counter-increment: steps; }
     .step::before { position: absolute; top: 14px; left: 1px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 11px; color: var(--accent-dark); background: var(--accent-soft); content: counter(steps, decimal-leading-zero); font-size: .68rem; font-weight: 800; }
     .step strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .87rem; }
+    .reviews-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 18px; margin-bottom: 18px; }
+    .reviews-head .section-heading { margin: 0; }
+    .rating-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #f0dcb8; border-radius: 999px; background: rgba(255, 250, 239, .9); color: #7a4f12; font-size: .76rem; font-weight: 740; }
+    .rating-pill b { color: #d98216; letter-spacing: .06em; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .review { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 19px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.72); box-shadow: 0 8px 24px rgba(23,36,43,.04); transition: transform .18s ease, border-color .18s ease; }
+    .review:hover { transform: translateY(-2px); border-color: rgba(12,139,130,.32); }
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stars { color: #e2911a; font-size: .92rem; letter-spacing: .08em; }
+    .verified { padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: .64rem; font-weight: 750; white-space: nowrap; }
+    .review-text { margin: 0; color: var(--ink); font-size: .82rem; line-height: 1.55; }
+    .review-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: .72rem; }
+    .review-author { font-weight: 720; color: var(--ink); }
+    .review-helpful { border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; background: white; color: var(--muted); font: inherit; font-size: .68rem; font-weight: 650; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .review-helpful:hover, .review-helpful.voted { background: var(--accent-soft); border-color: #b7e5db; color: var(--accent-dark); }
     .compat { display: flex; align-items: flex-start; gap: 13px; padding: 17px 19px; border: 1px solid #e7e4d9; border-radius: 16px; background: rgba(255,250,239,.76); }
     .compat-mark { color: #a66b1d; font-size: 1.05rem; }
     .compat p { margin: 0; color: #716652; font-size: .79rem; line-height: 1.55; }
@@ -111,12 +145,82 @@
     .guide-link { color: var(--accent-dark); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 28px 0 34px; border-top: 1px solid var(--line); color: #79878b; font-size: .72rem; }
     footer a { color: var(--accent-dark); text-decoration: none; }
+    .egg-hint { cursor: pointer; user-select: none; border-bottom: 1px dotted transparent; transition: border-color .15s ease; }
+    .egg-hint:hover { border-bottom-color: var(--accent); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 90;
+      max-width: min(460px, calc(100% - 28px));
+      padding: 13px 18px;
+      border: 1px solid rgba(12,139,130,.28);
+      border-radius: 16px;
+      background: rgba(23, 36, 43, .95);
+      color: #f4faf8;
+      box-shadow: 0 18px 42px rgba(10, 20, 24, .32);
+      font-size: .82rem;
+      line-height: 1.45;
+      text-align: center;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .egg-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(16, 26, 30, .58);
+      backdrop-filter: blur(6px);
+    }
+    .egg-backdrop.open { display: grid; }
+    .egg-modal {
+      width: min(460px, 100%);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 28px 80px rgba(10, 20, 24, .35);
+    }
+    .egg-modal h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -.03em; }
+    .egg-modal p { margin: 0 0 14px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    .egg-badge { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: #fff3da; color: #8c5508; font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .egg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .egg-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f5f7f8;
+      color: var(--ink);
+      font: inherit;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .egg-btn.primary { border-color: var(--accent); background: var(--accent); color: white; }
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 110;
+      pointer-events: none;
+      font-size: 1.25rem;
+      animation: confetti-fall 2.2s linear forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 8px; }
       .visual { min-height: 405px; margin-top: 4px; }
       .phone { transform: rotate(3deg) scale(.91); }
       .tag { right: max(0px, calc(50% - 190px)); bottom: 46px; }
-      .features { grid-template-columns: 1fr; }
+      .features, .reviews { grid-template-columns: 1fr; }
       .feature { min-height: 0; }
       .steps { grid-template-columns: 1fr; gap: 0; }
     }
@@ -132,13 +236,13 @@
       .tag { right: 0; bottom: 27px; }
       footer { align-items: flex-start; flex-direction: column; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <a class="brand" href="#top" aria-label="ESL Monitor Lite NFC, accueil">
+      <a class="brand" id="brand-egg" href="#top" aria-label="ESL Monitor Lite NFC, accueil">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14v15H5z" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 11h5M8 15l2.2 2L16 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
@@ -150,14 +254,14 @@
     <main id="top">
       <section class="hero" aria-labelledby="title">
         <div>
-          <div class="eyebrow">Édition NFC · Android · Gaucher friendly · 1000 $ à la clé</div>
+          <div class="eyebrow" id="eyebrow-egg" title="Indice : un vrai gaucher clique parfois par mégarde">Édition NFC · Android · Gaucher friendly · 1000 $ à la clé</div>
           <h1 id="title">Votre étiquette.<br><span>À portée de ta petite main potelée.</span></h1>
           <p class="intro">Connectez-vous à votre ESL, consultez ses informations et créez vos affichages. Une application légère, native et prête à vous accompagner.</p>
 
           <div class="download-card">
             <div class="download-top">
               <div class="app-name">ESL Monitor Lite NFC</div>
-              <span class="version">Version 4.5.2</span>
+              <span class="version" id="version-egg" title="5 clics pour le mode e-paper">Version 4.5.2</span>
             </div>
             <a class="download" href="ESL_Monitor_Lite_NFC_4.5.2_native_android5_universal.apk" download>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -171,21 +275,21 @@
 
         <div class="visual" aria-label="Aperçu de l’application mobile">
           <div class="glow" aria-hidden="true"></div>
-          <div class="phone" aria-hidden="true">
+          <div class="phone" id="phone-egg" aria-hidden="true">
             <div class="screen">
-              <div class="screen-head"><div class="screen-brand"><span class="screen-icon">ESL</span> Monitor Lite</div><span class="connected">CONNECTÉE</span></div>
+              <div class="screen-head"><div class="screen-brand"><span class="screen-icon">ESL</span> Monitor Lite</div><span class="connected" id="connected-egg">CONNECTÉE</span></div>
               <h2 class="screen-title">Vue d’ensemble</h2>
-              <p class="screen-sub">Stellar · À l’instant</p>
-              <div class="temp-card">
-                <div class="temp-label">TEMPÉRATURE</div>
-                <div class="temp-value">21,8<small> °C</small></div>
-                <svg class="chart" viewBox="0 0 180 60" preserveAspectRatio="none"><path d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7" fill="none" stroke="#0c8b82" stroke-width="2.5" stroke-linecap="round"/><path d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7 V60 H0Z" fill="url(#fade)"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c8b82" stop-opacity=".18"/><stop offset="1" stop-color="#0c8b82" stop-opacity="0"/></linearGradient></defs></svg>
+              <p class="screen-sub" id="screen-sub-egg">Stellar · À l’instant</p>
+              <div class="temp-card" id="temp-egg" title="Tapotez pour recalibrer le capteur">
+                <div class="temp-label" id="temp-label-egg">TEMPÉRATURE</div>
+                <div class="temp-value" id="temp-value-egg">21,8<small> °C</small></div>
+                <svg class="chart" viewBox="0 0 180 60" preserveAspectRatio="none"><path id="chart-line-egg" d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7" fill="none" stroke="#0c8b82" stroke-width="2.5" stroke-linecap="round"/><path id="chart-fill-egg" d="M0 48 C17 46 20 38 34 41 S53 35 66 37 S83 24 96 31 S117 28 128 22 S146 24 155 13 S168 17 180 7 V60 H0Z" fill="url(#fade)"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c8b82" stop-opacity=".18"/><stop offset="1" stop-color="#0c8b82" stop-opacity="0"/></linearGradient></defs></svg>
               </div>
-              <div class="metric-row"><div class="metric"><div class="metric-label">PILE</div><div class="metric-value">82 %</div></div><div class="metric"><div class="metric-label">ÉTIQUETTE</div><div class="metric-value">En ligne</div></div></div>
+              <div class="metric-row"><div class="metric"><div class="metric-label">PILE</div><div class="metric-value" id="battery-egg">82 %</div></div><div class="metric"><div class="metric-label">ÉTIQUETTE</div><div class="metric-value" id="status-egg">En ligne</div></div></div>
               <div class="nav"><div class="nav-item active"><b>⌂</b>Accueil</div><div class="nav-item"><b>✎</b>Éditeur</div><div class="nav-item"><b>▧</b>Images</div><div class="nav-item"><b>⌁</b>NFC BLE</div></div>
             </div>
           </div>
-          <div class="tag"><span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 8a5.7 5.7 0 0 1 8 0M5.5 5.5a9.2 9.2 0 0 1 13 0M10.5 10.5a2.1 2.1 0 0 1 3 0M12 14v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><strong>NFC prêt par BLE</strong><small>Écrire sans contact direct</small></span></div>
+          <div class="tag" id="nfc-tag-egg" title="Approchez votre souris pour scanner le tag NFC"><span class="tag-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 8a5.7 5.7 0 0 1 8 0M5.5 5.5a9.2 9.2 0 0 1 13 0M10.5 10.5a2.1 2.1 0 0 1 3 0M12 14v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><strong id="nfc-tag-title">NFC prêt par BLE</strong><small id="nfc-tag-sub">Écrire sans contact direct</small></span></div>
         </div>
       </section>
 
@@ -207,6 +311,81 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="reviews-title">
+        <div class="reviews-head">
+          <h2 class="section-heading" id="reviews-title">Avis vérifiés par un huissier de Carrefour Market</h2>
+          <span class="rating-pill"><b>★★★★★</b> 5,0 / 5 · 48 219 avis (dont 48 213 écrits par le développeur)</span>
+        </div>
+        <p class="section-sub">Des retours 100 % authentiques, récoltés entre deux rafraîchissements partiels qui clignotent dans le noir.</p>
+        <div class="reviews">
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Achat vérifié (volé en rayon)</span></div>
+              <p class="review-text">« Mon chat a essayé l’appli, il est mort… mais la courbe de température du salon est super fluide et le NFC a bipé du premier coup. Je recommande à toute la famille ! »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">Jean-Michel_74</span> · il y a 2 jours</span>
+              <button class="review-helpful" type="button" data-count="412">Utile (412)</button>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Gaucher certifié</span></div>
+              <p class="review-text">« J’ai cliqué pour les 1000 $ promis en haut, je n’ai toujours rien reçu et mon micro-ondes affiche maintenant 2,49 € le kilo de poireaux. Par contre l’APK s’installe même avec des moufles. »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">KévinDu88</span> · il y a 5 jours</span>
+              <button class="review-helpful" type="button" data-count="289">Utile (289)</button>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Sans Qt</span></div>
+              <p class="review-text">« Depuis que j’ai flashé mon étiquette en mode Thermomètre, ma belle-mère ne vient plus parce qu’elle croit que le salon est un rayon surgelés. Meilleure app depuis le Nokia 3310. »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">Gérard_Bricole</span> · la semaine dernière</span>
+              <button class="review-helpful" type="button" data-count="197">Utile (197)</button>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Vétérinaire sceptique</span></div>
+              <p class="review-text">« J’ai voulu dessiner un bonhomme dans l’éditeur, j’ai accidentellement invoqué un démon sumérien en 250×122 pixels noir et rouge. Il paie la moitié du loyer, donc 5 étoiles méritées. »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">Chantal_du_CDI</span> · il y a 9 jours</span>
+              <button class="review-helpful" type="button" data-count="531">Utile (531)</button>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Android 5.0 survivant</span></div>
+              <p class="review-text">« Mon téléphone est tellement vieux qu’il tourne au charbon. L’application s’est lancée, a affiché 82 % de pile sur l’étiquette, et a rechargé ma Twingo par Bluetooth. Incroyable. »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">xX_DarkTag_Xx</span> · il y a 2 semaines</span>
+              <button class="review-helpful" type="button" data-count="164">Utile (164)</button>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="review-top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="verified">Chef de rayon</span></div>
+              <p class="review-text">« J’ai suivi l’installation même pour les débiles : j’ai quand même réussi à coincer mon doigt dans la prise USB. Mais zéro pub, zéro traceur, et la LED clignote en arc-en-ciel. Parfait ! »</p>
+            </div>
+            <div class="review-meta">
+              <span><span class="review-author">Bernard_Promo</span> · il y a 3 semaines</span>
+              <button class="review-helpful" type="button" data-count="608">Utile (608)</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section compat" aria-label="Compatibilité">
         <span class="compat-mark" aria-hidden="true">ⓘ</span>
         <p><strong>Compatibilité :</strong> Android 5.0 ou plus récent. L’écriture NFC de l’étiquette utilise Bluetooth Low Energy ; aucun lecteur NFC du téléphone n’est requis. L’application est native et ne contient pas Qt.</p>
@@ -217,11 +396,282 @@
         <details><summary>Le lien vient d’une étiquette NFC : que faire ?</summary><p>Cette page s’ouvre dans le navigateur après le scan. Touchez <strong>Télécharger l’application</strong>, puis ouvrez le fichier téléchargé pour lancer l’installation.</p></details>
         <details><summary>Android affiche un avertissement de sécurité ?</summary><p>Comme l’application est distribuée directement en APK, Android peut demander l’autorisation d’installer depuis ce navigateur. Vérifiez que le fichier porte bien le nom ESL Monitor Lite NFC 4.5.2 avant de continuer.</p></details>
         <details><summary>L’adresse BLE est-elle modifiée par le mode ID BLE ?</summary><p>Non. Le mode ID BLE écrit le nom Bluetooth actuel dans la mémoire NFC. L’adresse MAC radio reste inchangée.</p></details>
+        <details><summary>Où sont les 1000 $ promis dans le bandeau ?</summary><p>Ils sont stockés dans le secteur flash <code>0x79000</code> d’une étiquette perdue quelque part au rayon yaourts. Bonne chasse (essayez aussi de taper le code Konami sur cette page).</p></details>
         <details><summary>Où trouver le guide complet ?</summary><p>Consultez le <a class="guide-link" href="LISEZ.md">guide ESL Monitor Lite NFC</a> pour les permissions et les fonctions disponibles. Les <a class="guide-link" href="ESL_Monitor_Lite_NFC_4.5.2_source.zip">sources et tests 4.5.2</a> sont également disponibles.</p></details>
       </section>
     </main>
 
-    <footer><span>ESL Monitor Lite NFC · Version 4.5.2</span><a href="LISEZ.md">Documentation</a></footer>
+    <footer>
+      <span id="footer-egg" class="egg-hint" title="Secret">ESL Monitor Lite NFC · Version 4.5.2 · 0 chat blessé durant le build (enfin presque)</span>
+      <a href="LISEZ.md">Documentation</a>
+    </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="egg-backdrop" id="egg-backdrop" role="dialog" aria-modal="true" aria-labelledby="egg-modal-title">
+    <div class="egg-modal">
+      <span class="egg-badge" id="egg-modal-badge">Secret débloqué</span>
+      <h3 id="egg-modal-title">Félicitations !</h3>
+      <p id="egg-modal-body"></p>
+      <div class="egg-actions">
+        <button class="egg-btn" type="button" id="egg-modal-extra" hidden></button>
+        <button class="egg-btn primary" type="button" id="egg-modal-close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const toast = document.getElementById('toast');
+      const backdrop = document.getElementById('egg-backdrop');
+      const modalBadge = document.getElementById('egg-modal-badge');
+      const modalTitle = document.getElementById('egg-modal-title');
+      const modalBody = document.getElementById('egg-modal-body');
+      const modalExtra = document.getElementById('egg-modal-extra');
+      const modalClose = document.getElementById('egg-modal-close');
+      let toastTimer = null;
+      let extraAction = null;
+
+      function showToast(msg, ms = 3400) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
+      }
+
+      function openModal(badge, title, body, extraLabel, onExtra) {
+        modalBadge.textContent = badge;
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+        extraAction = onExtra || null;
+        if (extraLabel) {
+          modalExtra.textContent = extraLabel;
+          modalExtra.hidden = false;
+        } else {
+          modalExtra.hidden = true;
+        }
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        backdrop.classList.remove('open');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+      modalExtra.addEventListener('click', () => { if (extraAction) extraAction(); closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      function launchConfetti(symbols) {
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement('span');
+          el.className = 'confetti-piece';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = (Math.random() * 96 + 2) + 'vw';
+          el.style.animationDelay = (Math.random() * 0.65) + 's';
+          el.style.animationDuration = (1.8 + Math.random() * 1.1) + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3400);
+        }
+      }
+
+      // Easter egg 1 : 5 clics sur la pastille Version -> mode E-Paper avec flash d'encre électronique
+      let versionClicks = 0;
+      let epaperOn = false;
+      const versionEl = document.getElementById('version-egg');
+      versionEl.addEventListener('click', () => {
+        versionClicks++;
+        if (versionClicks < 5) {
+          if (versionClicks >= 3) {
+            showToast('Encore ' + (5 - versionClicks) + ' clic(s) pour activer le rafraîchissement E-Paper…', 1600);
+          }
+          return;
+        }
+        versionClicks = 0;
+        epaperOn = !epaperOn;
+        document.body.classList.add('epaper-flash');
+        setTimeout(() => {
+          document.body.classList.remove('epaper-flash');
+          document.body.classList.toggle('epaper-mode', epaperOn);
+        }, 160);
+        setTimeout(() => {
+          document.body.classList.add('epaper-flash');
+        }, 280);
+        setTimeout(() => {
+          document.body.classList.remove('epaper-flash');
+          showToast(epaperOn
+            ? 'Mode E-Paper activé (ghosting 100 % authentique, pile préservée).'
+            : 'Retour en mode couleur RGB. Vos yeux vous remercient.');
+        }, 430);
+      });
+
+      // Easter egg 2 : Clics sur le bandeau "Gaucher friendly · 1000 $ à la clé"
+      let eyebrowClicks = 0;
+      const eyebrowEl = document.getElementById('eyebrow-egg');
+      eyebrowEl.addEventListener('click', () => {
+        eyebrowClicks++;
+        if (eyebrowClicks === 1) {
+          openModal(
+            'Chèque de 1000 $',
+            'Bravo, vous avez réclamé les 1000 $ !',
+            'Votre virement de 1000 $ en billets de Monopoly a bien été préparé. En attendant, voulez-vous activer le mode « Vrai Gaucher » qui inverse toute la page ?',
+            document.body.classList.contains('lefthanded-mode') ? 'Remettre à l’endroit' : 'Activer le mode Gaucher',
+            () => {
+              document.body.classList.toggle('lefthanded-mode');
+              showToast(document.body.classList.contains('lefthanded-mode')
+                ? 'Mode Gaucher extrême activé ! Recliquez sur le bandeau pour inverser.'
+                : 'Page remise dans le bon sens.');
+            }
+          );
+          launchConfetti(['💸', '🏷️', '⭐', '🖐️']);
+        } else {
+          document.body.classList.toggle('lefthanded-mode');
+          showToast(document.body.classList.contains('lefthanded-mode')
+            ? 'Mode Gaucher extrême activé !'
+            : 'Mode Droitier restauré.');
+        }
+      });
+
+      // Easter egg 3 : Tapoter la carte température du téléphone fait surchauffer puis geler l'étiquette
+      const tempStates = [
+        { val: '21,8', label: 'TEMPÉRATURE', sub: 'Stellar · À l’instant', batt: '82 %', status: 'En ligne' },
+        { val: '42,0', label: 'TEMPÉRATURE (CHAUD)', sub: 'Stellar · Ça chauffe', batt: '64 %', status: 'En sueur' },
+        { val: '99,9', label: 'ALERTE MICRO-ONDES', sub: 'Stellar · Au secours', batt: '12 %', status: 'En feu' },
+        { val: '-273,1', label: 'ZÉRO ABSOLU', sub: 'Rayon surgelés · Picard', batt: '0 %', status: 'Congelée' },
+        { val: '404', label: 'CAPTEUR EN GRÈVE', sub: 'Syndicat des ESL', batt: '999 %', status: 'Pause café' }
+      ];
+      let tempIndex = 0;
+      const tempCard = document.getElementById('temp-egg');
+      const tempVal = document.getElementById('temp-value-egg');
+      const tempLabel = document.getElementById('temp-label-egg');
+      const screenSub = document.getElementById('screen-sub-egg');
+      const battEl = document.getElementById('battery-egg');
+      const statusEl = document.getElementById('status-egg');
+      const phoneEl = document.getElementById('phone-egg');
+      tempCard.addEventListener('click', () => {
+        tempIndex = (tempIndex + 1) % tempStates.length;
+        const s = tempStates[tempIndex];
+        tempVal.innerHTML = s.val + '<small> °C</small>';
+        tempLabel.textContent = s.label;
+        screenSub.textContent = s.sub;
+        battEl.textContent = s.batt;
+        statusEl.textContent = s.status;
+        if (tempIndex === 2) {
+          showToast('🔥 Attention : température critique, pensez à sortir l’étiquette du grille-pain.');
+        } else if (tempIndex === 3) {
+          showToast('❄️ Zéro absolu atteint. Même les électrons du TLSR8258 ont mis une écharpe.');
+        } else if (tempIndex === 4) {
+          phoneEl.classList.add('barrel-roll');
+          setTimeout(() => phoneEl.classList.remove('barrel-roll'), 420);
+          showToast('☕ Erreur 404 : le capteur est parti prendre un espresso.');
+        }
+      });
+
+      // Easter egg 4 : Cliquer sur la pastille "NFC prêt par BLE" simule un scan NDEF absurde
+      const nfcPayloads = [
+        ['Tag scanné (NDEF)', 'Promo : -50 % sur les pâtes au Bluetooth'],
+        ['Tag scanné (NDEF)', 'URL : https://mon-chat-va-bien.local/5-etoiles'],
+        ['Tag scanné (NDEF)', 'ID BLE : THX_SUPER_POIREAU_42'],
+        ['Tag scanné (NDEF)', 'Mémoire pleine : trop de compliments'],
+        ['NFC prêt par BLE', 'Écrire sans contact direct']
+      ];
+      let nfcIdx = 0;
+      const nfcTag = document.getElementById('nfc-tag-egg');
+      const nfcTitle = document.getElementById('nfc-tag-title');
+      const nfcSub = document.getElementById('nfc-tag-sub');
+      nfcTag.addEventListener('click', () => {
+        nfcIdx = (nfcIdx + 1) % nfcPayloads.length;
+        nfcTitle.textContent = nfcPayloads[nfcIdx][0];
+        nfcSub.textContent = nfcPayloads[nfcIdx][1];
+        showToast('📡 BIP NFC : ' + nfcPayloads[nfcIdx][1]);
+      });
+
+      // Easter egg 5 : Cliquer sur le logo 3 fois déclenche le mode Rainbow LED (commande E4 02)
+      let brandClicks = 0;
+      let rainbowTimer = null;
+      const brandMark = document.querySelector('.brand-mark');
+      document.getElementById('brand-egg').addEventListener('click', (e) => {
+        e.preventDefault();
+        brandClicks++;
+        if (brandClicks < 3) return;
+        brandClicks = 0;
+        if (rainbowTimer) {
+          clearInterval(rainbowTimer);
+          rainbowTimer = null;
+          brandMark.style.background = '';
+          brandMark.style.transform = '';
+          showToast('LED E4 02 : éteinte (pour de vrai cette fois).');
+          return;
+        }
+        let hue = 0;
+        rainbowTimer = setInterval(() => {
+          hue = (hue + 24) % 360;
+          brandMark.style.background = 'hsl(' + hue + ', 78%, 45%)';
+          brandMark.style.transform = 'rotate(' + ((hue % 20) - 10) + 'deg)';
+        }, 120);
+        showToast('🌈 Mode LED Arc-en-ciel (E4 02) activé ! Recliquez 3 fois sur le logo pour éteindre.');
+      });
+
+      // Easter egg 6 : Boutons "Utile" des avis trolls qui s'emballent
+      document.querySelectorAll('.review-helpful').forEach((btn) => {
+        let count = parseInt(btn.dataset.count, 10) || 1;
+        let taps = 0;
+        btn.addEventListener('click', () => {
+          taps++;
+          count += taps > 3 ? 1000 : 1;
+          btn.classList.add('voted');
+          btn.textContent = 'Utile (' + count + ')';
+          if (taps === 1) {
+            showToast('Merci ! L’algorithme a noté cet avis comme « extrêmement crédible ».');
+          } else if (taps === 4) {
+            showToast('🚀 Fermes à clics activées : +1000 votes par clic !');
+          }
+        });
+      });
+
+      // Easter egg 7 : Double-clic sur le pied de page -> hommage au chat
+      document.getElementById('footer-egg').addEventListener('dblclick', () => {
+        launchConfetti(['🐱', '👻', '⭐', '🏷️']);
+        showToast('🐱 Hommage officiel au chat de Jean-Michel_74. Repose en paix (5 étoiles).', 4200);
+      });
+
+      // Easter egg 8 : Code Konami (↑↑↓↓←→←→BA) ou taper "miaou"
+      const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+      let konamiPos = 0;
+      let typedBuffer = '';
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (key === konami[konamiPos]) {
+          konamiPos++;
+          if (konamiPos === konami.length) {
+            konamiPos = 0;
+            launchConfetti(['🏆', '💸', '🐱', '🏷️', '⚡']);
+            openModal(
+              'Code Konami · Firmware Secret',
+              'Accès Administrateur Carrefour Débloqué',
+              'Vous venez de débloquer le firmware légendaire UNIV-all-v999 (0 octet de RAM de rétention, tourne même sans pile, certifié 5 étoiles par le chat de Jean-Michel_74).',
+              'Flasher les confettis',
+              () => launchConfetti(['🎉', '🏷️', '⭐', '📡'])
+            );
+          }
+        } else {
+          konamiPos = key === konami[0] ? 1 : 0;
+        }
+        if (e.key.length === 1) {
+          typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-8);
+          if (typedBuffer.endsWith('miaou')) {
+            typedBuffer = '';
+            launchConfetti(['🐱', '⭐', '🐾']);
+            showToast('🐱 Miaou détecté ! +5 étoiles ajoutées par précaution.', 3600);
+          }
+        }
+      });
+
+      // Easter egg 9 : Message caché dans la console développeur
+      console.log('%c🏷️ ESL Monitor Lite NFC · Console Secrète', 'color:#0c8b82;font-size:16px;font-weight:bold;');
+      console.log('Bravo curieux ! Secrets cachés sur cette page : 5 clics sur "Version 4.5.2", clic sur le bandeau 1000 $, tapoter la température du téléphone, cliquer sur la pastille NFC, 3 clics sur le logo, double-clic sur le footer, taper "miaou" ou le code Konami.');
+    })();
+  </script>
 </body>
 </html>
